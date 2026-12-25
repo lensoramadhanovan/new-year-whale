@@ -106,10 +106,7 @@ export default function VisitorWishForm({ eventId }: { eventId: string }) {
           New Year 2027
         </div>
         <h1 className="mt-3 text-2xl font-bold tracking-tight text-white">Kirim Harapanmu</h1>
-        <p className="mt-1 text-xs text-slate-300">
-          Warna gelembung akan dipilihkan secara acak saat dikirim ke layar LED.
-        </p>
-      </div>
+              </div>
 
       <label className="block text-xs font-medium text-slate-200">Nama / Inisial (Opsional)</label>
       <input
