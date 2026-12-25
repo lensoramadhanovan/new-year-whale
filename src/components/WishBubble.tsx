@@ -21,7 +21,7 @@ export default function WishBubble({ wish, index, paused, isNew }: WishBubblePro
 
   // Posisi & kecepatan deterministik per wish agar tidak melompat saat re-render
   const leftPct = 4 + ((index * 19 + wish.id.charCodeAt(0) * 7) % 68);
-  const durationSec = 20 + ((index * 5) % 14);
+  const durationSec = 50 + ((index * 8) % 30);
   const delaySec = -((index * 4.7) % durationSec);
   const driftPx = (index % 2 === 0 ? 1 : -1) * (14 + (index % 4) * 8);
 
