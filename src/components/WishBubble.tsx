@@ -26,14 +26,20 @@ export default function WishBubble({ wish, index, paused, isNew }: WishBubblePro
     len > 85 ? "max-w-[320px]" : len > 45 ? "max-w-[270px]" : "max-w-[225px]";
   const fontSizeClass = len > 85 ? "text-sm" : "text-base";
 
-  // Posisi tetap (tidak hilang), tersebar merata & menghindari header + area QR kanan bawah
+  // Sebar merata di tengah layar LED (menghindari header atas & QR kanan bawah)
   const seed = hashId(wish.id);
-  const leftPct = 4 + (seed % 66); // 4% - 70%
-  const topPct = 15 + ((seed >> 4) % 62); // 15% - 77%
+  const cols = [10, 32, 54, 20, 44, 62, 14, 38];
+  const rows = [22, 44, 28, 60, 48, 34, 52, 24];
+  const jitterX = ((seed % 9) - 4); // -4% s.d. +4%
+  const jitterY = (((seed >> 4) % 9) - 4); // -4% s.d. +4%
+
+  const leftPct = Math.min(68, Math.max(5, cols[index % cols.length] + jitterX));
+  const topPct = Math.min(72, Math.max(16, rows[index % rows.length] + jitterY));
+
   const bobDuration = 5 + (seed % 5);
   const driftPx = (seed % 2 === 0 ? 1 : -1) * (4 + (seed % 6));
 
-  // Wish terbaru (index kecil karena diurutkan newest first) tampil paling depan & menindih bubble lama
+  // Wish terbaru tampil paling depan & menindih bubble lama
   const zIndex = isNew ? 200 : Math.max(10, 120 - index);
 
   const initials = (wish.name || "A")
