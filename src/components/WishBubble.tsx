@@ -10,20 +10,31 @@ interface WishBubbleProps {
   isNew?: boolean;
 }
 
+function hashId(str: string): number {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = (h * 31 + str.charCodeAt(i)) >>> 0;
+  }
+  return h;
+}
+
 export default function WishBubble({ wish, index, paused, isNew }: WishBubbleProps) {
   const theme = THEME_STYLES[wish.theme] ?? THEME_STYLES.gold;
   const len = wish.message.length;
 
-  // Ukuran dinamis mengikuti panjang teks
   const widthClass =
-    len > 85 ? "max-w-[340px]" : len > 45 ? "max-w-[290px]" : "max-w-[235px]";
-  const fontSizeClass = len > 85 ? "text-sm md:text-base" : "text-base md:text-lg";
+    len > 85 ? "max-w-[320px]" : len > 45 ? "max-w-[270px]" : "max-w-[225px]";
+  const fontSizeClass = len > 85 ? "text-sm" : "text-base";
 
-  // Posisi & kecepatan deterministik per wish agar tidak melompat saat re-render
-  const leftPct = 4 + ((index * 19 + wish.id.charCodeAt(0) * 7) % 68);
-  const durationSec = 50 + ((index * 8) % 30);
-  const delaySec = -((index * 4.7) % durationSec);
-  const driftPx = (index % 2 === 0 ? 1 : -1) * (14 + (index % 4) * 8);
+  // Posisi tetap (tidak hilang), tersebar merata & menghindari header + area QR kanan bawah
+  const seed = hashId(wish.id);
+  const leftPct = 4 + (seed % 66); // 4% - 70%
+  const topPct = 15 + ((seed >> 4) % 62); // 15% - 77%
+  const bobDuration = 5 + (seed % 5);
+  const driftPx = (seed % 2 === 0 ? 1 : -1) * (4 + (seed % 6));
+
+  // Wish terbaru (index kecil karena diurutkan newest first) tampil paling depan & menindih bubble lama
+  const zIndex = isNew ? 200 : Math.max(10, 120 - index);
 
   const initials = (wish.name || "A")
     .split(" ")
@@ -33,21 +44,22 @@ export default function WishBubble({ wish, index, paused, isNew }: WishBubblePro
 
   return (
     <div
-      className={`bubble-float ${paused ? "bubble-paused" : ""} absolute bottom-0 select-none ${widthClass}`}
-      style={
-        {
-          left: `${leftPct}%`,
-          animationDuration: `${durationSec}s`,
-          animationDelay: isNew ? "0s" : `${delaySec}s`,
-          "--drift-x": `${driftPx}px`,
-          zIndex: isNew ? 30 : 10 + (index % 5),
-        } as React.CSSProperties
-      }
+      className="bubble-stay absolute select-none"
+      style={{
+        left: `${leftPct}%`,
+        top: `${topPct}%`,
+        zIndex,
+      }}
     >
       <div
-        className={`relative rounded-[28px] border backdrop-blur-md bg-gradient-to-br px-5 py-4 transition-transform ${theme.bg} ${theme.border} ${theme.glow}`}
+        className={`bubble-bob ${paused ? "bubble-paused" : ""} ${widthClass} relative rounded-[26px] border backdrop-blur-md bg-gradient-to-br px-5 py-3.5 ${theme.bg} ${theme.border} ${theme.glow}`}
+        style={
+          {
+            animationDuration: `${bobDuration}s`,
+            "--drift-x": `${driftPx}px`,
+          } as React.CSSProperties
+        }
       >
-        {/* Kilau bintang */}
         <Sparkles
           className="sparkle-twinkle absolute -top-2 -right-2 h-4 w-4 text-champagne"
           strokeWidth={2}
@@ -57,7 +69,7 @@ export default function WishBubble({ wish, index, paused, isNew }: WishBubblePro
           “{wish.message}”
         </p>
 
-        <div className="mt-2.5 flex items-center gap-2">
+        <div className="mt-2 flex items-center gap-2">
           <span
             className={`inline-flex h-6 w-6 items-center justify-center rounded-full border text-[11px] font-bold ${theme.badge}`}
           >
