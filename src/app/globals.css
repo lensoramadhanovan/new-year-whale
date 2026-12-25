@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background-color: #070b1a;
+  color: #f8fafc;
+  overflow-x: hidden;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(110vh) translateX(0px) scale(0.92);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(40vh) translateX(var(--drift-x, 20px)) scale(1);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-28vh) translateX(calc(var(--drift-x, 20px) * -0.6)) scale(1.04);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.bubble-float {
+  animation-name: floatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.bubble-paused {
+  animation-play-state: paused !important;
+}
+
+.sparkle-twinkle {
+  animation: twinkle 2.8s ease-in-out infinite;
+}
