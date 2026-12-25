@@ -7,10 +7,13 @@ import { THEME_STYLES, type WishTheme } from "@/types/wish";
 const THEMES: WishTheme[] = ["gold", "cyan", "rose", "emerald"];
 const MAX_LEN = 120;
 
+function getRandomTheme(): WishTheme {
+  return THEMES[Math.floor(Math.random() * THEMES.length)];
+}
+
 export default function VisitorWishForm({ eventId }: { eventId: string }) {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
-  const [theme, setTheme] = useState<WishTheme>("gold");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sentWish, setSentWish] = useState<{ name: string; message: string; theme: WishTheme } | null>(null);
@@ -31,6 +34,7 @@ export default function VisitorWishForm({ eventId }: { eventId: string }) {
       return;
     }
 
+    const randomTheme = getRandomTheme();
     setSubmitting(true);
     setError(null);
     try {
@@ -41,7 +45,7 @@ export default function VisitorWishForm({ eventId }: { eventId: string }) {
           event: eventId,
           name: name.trim() || "Anonim",
           message: trimmed,
-          theme,
+          theme: randomTheme,
         }),
       });
       const json = await res.json();
@@ -52,7 +56,7 @@ export default function VisitorWishForm({ eventId }: { eventId: string }) {
       setSentWish({
         name: name.trim() || "Anonim",
         message: trimmed,
-        theme,
+        theme: randomTheme,
       });
       setMessage("");
       setCooldown(15);
@@ -70,7 +74,7 @@ export default function VisitorWishForm({ eventId }: { eventId: string }) {
         <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
         <h2 className="mt-3 text-xl font-bold text-white">Wish Berhasil Terkirim!</h2>
         <p className="mt-1 text-sm text-slate-300">
-          Lihat ke layar LED — gelembung harapanmu sedang meluncur naik.
+          Kamu mendapat gelembung warna <strong className="text-white">{st.label}</strong> — lihat ke layar LED!
         </p>
 
         <div
@@ -103,7 +107,7 @@ export default function VisitorWishForm({ eventId }: { eventId: string }) {
         </div>
         <h1 className="mt-3 text-2xl font-bold tracking-tight text-white">Kirim Harapanmu</h1>
         <p className="mt-1 text-xs text-slate-300">
-          Halaman ini khusus untuk mengirim wish ke layar LED utama.
+          Warna gelembung akan dipilihkan secara acak saat dikirim ke layar LED.
         </p>
       </div>
 
@@ -126,35 +130,11 @@ export default function VisitorWishForm({ eventId }: { eventId: string }) {
       <textarea
         rows={4}
         maxLength={MAX_LEN}
-        required
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         placeholder="Semoga tahun 2027 penuh kesehatan, kebahagiaan, dan keberhasilan..."
         className="mt-1.5 w-full resize-none rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-champagne"
       />
-
-      <label className="mt-4 block text-xs font-medium text-slate-200">Warna Gelembung</label>
-      <div className="mt-2 grid grid-cols-4 gap-2">
-        {THEMES.map((t) => {
-          const st = THEME_STYLES[t];
-          const active = theme === t;
-          return (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setTheme(t)}
-              className={`flex flex-col items-center gap-1.5 rounded-2xl border p-2.5 text-xs transition ${
-                active
-                  ? "border-champagne bg-white/10 text-white"
-                  : "border-white/10 bg-white/[0.03] text-slate-300 hover:bg-white/[0.07]"
-              }`}
-            >
-              <span className={`h-5 w-5 rounded-full ${st.swatch} shadow`} />
-              <span className="text-[11px] font-medium">{st.label}</span>
-            </button>
-          );
-        })}
-      </div>
 
       {error && (
         <div className="mt-4 rounded-xl border border-rose-400/40 bg-rose-500/15 px-3.5 py-2.5 text-xs text-rose-200">
