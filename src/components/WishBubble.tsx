@@ -29,12 +29,12 @@ export default function WishBubble({ wish, index, paused, isNew }: WishBubblePro
   // Sebar merata di tengah layar LED (menghindari header atas & QR kanan bawah)
   const seed = hashId(wish.id);
   const cols = [10, 32, 54, 20, 44, 62, 14, 38];
-  const rows = [22, 44, 28, 60, 48, 34, 52, 24];
+  const rows = [28, 48, 34, 62, 52, 38, 56, 30];
   const jitterX = ((seed % 9) - 4); // -4% s.d. +4%
   const jitterY = (((seed >> 4) % 9) - 4); // -4% s.d. +4%
 
   const leftPct = Math.min(68, Math.max(5, cols[index % cols.length] + jitterX));
-  const topPct = Math.min(72, Math.max(16, rows[index % rows.length] + jitterY));
+  const topPct = Math.min(68, Math.max(22, rows[index % rows.length] + jitterY));
 
   const bobDuration = 5 + (seed % 5);
   const driftPx = (seed % 2 === 0 ? 1 : -1) * (4 + (seed % 6));
