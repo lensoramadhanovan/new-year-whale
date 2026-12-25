@@ -162,19 +162,6 @@ export default function FireworksBg({ celebrateTrigger }: { celebrateTrigger: nu
       }
       ctx.globalAlpha = 1;
 
-      // Watermark elegan "2027" di tengah belakang (tidak mengganggu keterbacaan bubble)
-      ctx.save();
-      ctx.font = `800 ${Math.min(W * 0.22, 260)}px Inter, system-ui, sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      const txtGrad = ctx.createLinearGradient(0, H * 0.35, 0, H * 0.65);
-      txtGrad.addColorStop(0, "rgba(254, 243, 199, 0.075)");
-      txtGrad.addColorStop(0.5, "rgba(251, 191, 36, 0.095)");
-      txtGrad.addColorStop(1, "rgba(217, 119, 6, 0.03)");
-      ctx.fillStyle = txtGrad;
-      ctx.fillText("2027", W * 0.46, H * 0.5);
-      ctx.restore();
-
       // Bokeh emas & pastel hangat naik perlahan
       for (const b of bokeh) {
         b.y -= b.speedY;
