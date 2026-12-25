@@ -28,14 +28,13 @@ export default function WishBubble({ wish, index, paused, isNew }: WishBubblePro
   const fontSizeClass =
     len > 85 ? "text-lg md:text-xl" : "text-xl md:text-2xl";
 
-  // Sebar merata di tengah layar & jaga jarak dari area QR kanan bawah
-  const seed = hashId(wish.id);
-  const cols = [6, 28, 48, 16, 38, 56, 10, 34];
-  const rows = [24, 46, 30, 60, 48, 34, 54, 26];
-  const jitterX = (seed % 9) - 4;
+ // Fokus di area aman 4:3 (tengah layar), aman di-crop kanan-kiri pada layar 16:9
+  const cols = [20, 34, 48, 26, 40, 52, 22, 44];
+  const rows = [22, 42, 28, 58, 46, 32, 52, 26];
+  const jitterX = (seed % 7) - 3;
   const jitterY = ((seed >> 4) % 9) - 4;
 
-  const leftPct = Math.min(60, Math.max(4, cols[index % cols.length] + jitterX));
+  const leftPct = Math.min(54, Math.max(18, cols[index % cols.length] + jitterX));
   const topPct = Math.min(66, Math.max(18, rows[index % rows.length] + jitterY));
 
   const bobDuration = 5 + (seed % 5);
