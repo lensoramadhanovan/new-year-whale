@@ -22,19 +22,21 @@ export default function WishBubble({ wish, index, paused, isNew }: WishBubblePro
   const theme = THEME_STYLES[wish.theme] ?? THEME_STYLES.gold;
   const len = wish.message.length;
 
+  // Ukuran bubble diperbesar agar jelas terbaca dari jarak jauh di LED wall
   const widthClass =
-    len > 85 ? "max-w-[320px]" : len > 45 ? "max-w-[270px]" : "max-w-[225px]";
-  const fontSizeClass = len > 85 ? "text-sm" : "text-base";
+    len > 85 ? "max-w-[440px]" : len > 45 ? "max-w-[360px]" : "max-w-[300px]";
+  const fontSizeClass =
+    len > 85 ? "text-lg md:text-xl" : "text-xl md:text-2xl";
 
-  // Sebar merata di tengah layar LED (menghindari header atas & QR kanan bawah)
+  // Sebar merata di tengah layar & jaga jarak dari area QR kanan bawah
   const seed = hashId(wish.id);
-  const cols = [10, 32, 54, 20, 44, 62, 14, 38];
-  const rows = [28, 48, 34, 62, 52, 38, 56, 30];
-  const jitterX = ((seed % 9) - 4); // -4% s.d. +4%
-  const jitterY = (((seed >> 4) % 9) - 4); // -4% s.d. +4%
+  const cols = [6, 28, 48, 16, 38, 56, 10, 34];
+  const rows = [24, 46, 30, 60, 48, 34, 54, 26];
+  const jitterX = (seed % 9) - 4;
+  const jitterY = ((seed >> 4) % 9) - 4;
 
-  const leftPct = Math.min(68, Math.max(5, cols[index % cols.length] + jitterX));
-  const topPct = Math.min(68, Math.max(22, rows[index % rows.length] + jitterY));
+  const leftPct = Math.min(60, Math.max(4, cols[index % cols.length] + jitterX));
+  const topPct = Math.min(66, Math.max(18, rows[index % rows.length] + jitterY));
 
   const bobDuration = 5 + (seed % 5);
   const driftPx = (seed % 2 === 0 ? 1 : -1) * (4 + (seed % 6));
@@ -58,7 +60,7 @@ export default function WishBubble({ wish, index, paused, isNew }: WishBubblePro
       }}
     >
       <div
-        className={`bubble-bob ${paused ? "bubble-paused" : ""} ${widthClass} relative rounded-[26px] border backdrop-blur-md bg-gradient-to-br px-5 py-3.5 ${theme.bg} ${theme.border} ${theme.glow}`}
+        className={`bubble-bob ${paused ? "bubble-paused" : ""} ${widthClass} relative rounded-[32px] border-2 backdrop-blur-md bg-gradient-to-br px-7 py-5 ${theme.bg} ${theme.border} ${theme.glow}`}
         style={
           {
             animationDuration: `${bobDuration}s`,
@@ -67,21 +69,21 @@ export default function WishBubble({ wish, index, paused, isNew }: WishBubblePro
         }
       >
         <Sparkles
-          className="sparkle-twinkle absolute -top-2 -right-2 h-4 w-4 text-champagne"
+          className="sparkle-twinkle absolute -top-2.5 -right-2.5 h-5 w-5 text-champagne"
           strokeWidth={2}
         />
 
-        <p className={`${fontSizeClass} font-medium leading-snug ${theme.text}`}>
+        <p className={`${fontSizeClass} font-semibold leading-snug ${theme.text}`}>
           “{wish.message}”
         </p>
 
-        <div className="mt-2 flex items-center gap-2">
+        <div className="mt-3 flex items-center gap-2.5">
           <span
-            className={`inline-flex h-6 w-6 items-center justify-center rounded-full border text-[11px] font-bold ${theme.badge}`}
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border text-sm font-bold ${theme.badge}`}
           >
             {initials || "A"}
           </span>
-          <span className="truncate text-xs font-medium text-white/80">
+          <span className="truncate text-sm md:text-base font-medium text-white/85">
             {wish.name || "Anonim"}
           </span>
         </div>
