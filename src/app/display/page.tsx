@@ -202,13 +202,11 @@ export default function DisplayPage() {
         </div>
       </header>
 
-     {/* Area Gelembung Wish (Grid rapi & simetris di zona tengah 4:3) */}
-      <section className="absolute inset-0 z-10 flex items-center justify-center px-6 pt-24 pb-10">
-        <div className="grid w-full max-w-[70%] grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-h-full overflow-hidden content-center">
-          {wishes.slice(0, 12).map((w, idx) => (
-            <WishBubble key={w.id} wish={w} index={idx} paused={paused} isNew={w.id === newWishId} />
-          ))}
-        </div>
+    {/* Area Gelembung Wish */}
+      <section className="absolute inset-0 z-10 overflow-hidden">
+        {wishes.map((w, idx) => (
+          <WishBubble key={w.id} wish={w} index={idx} paused={paused} isNew={w.id === newWishId} />
+        ))}
       </section>
 
       {/* Notifikasi Wish Baru Masuk */}
