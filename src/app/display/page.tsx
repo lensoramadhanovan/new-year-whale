@@ -153,14 +153,7 @@ export default function DisplayPage() {
 
       {/* Header Judul LED */}
       <header className="relative z-30 flex items-center justify-between px-8 pt-6">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-champagne/90">
-            Happy New Year 2027
-          </p>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-white drop-shadow">
-            Wish Wall
-          </h1>
-        </div>
+        <div />
 
         {/* Toolbar operator ringkas (muncul transparan agar tidak mengganggu LED) */}
         <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-midnight/50 p-1.5 backdrop-blur-md">
